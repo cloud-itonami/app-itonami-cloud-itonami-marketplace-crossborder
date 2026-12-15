@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-marketpl-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiMarketplaceCro",
+  "ontologySha256": "3a285e6e89423f360c2a99bef504d71bc6a76f2c2adf69e9610ee09456f3dffb",
+  "ontologyMetadataSha256": "9fe9d49946d5b2a0220fd2c3ba3256705903d76b619b2ed6b260348b6e876e82",
+  "sdkTreeSha256": "3ccecd375f2e8db3dfbd004f82920e2c68d35d4068229a9ccdd4b29c2d1b912d",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "e8387eabf1baef39a67a905a9b609ac5015d9cfb3de633b700032bab58e01627"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "604c887e400c2a50962071a4b1fd5405abddf02c51505f635abe840eb842ac86"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "665c71501f5ee14e682c4a9186d1f3bbb0fe3a4b59276615661cf4f540979c54"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceBorderPhase.ts",
+      "sha256": "917113de4c785114bcae61541143cfacbb7b72adcf25116a1c7ca015f4407d57"
+    },
+    {
+      "path": "sdk/ontology/actions/computeLandedCost.ts",
+      "sha256": "2d42a95cacbcf4d5b0a6bbe68f1e1731e95ec1202fc3bc1c616cd6671d9a1f96"
+    },
+    {
+      "path": "sdk/ontology/actions/openDispute.ts",
+      "sha256": "23b5db44d90f6487875e31db29cc0262eaf662390882c8b096db86b181f55012"
+    },
+    {
+      "path": "sdk/ontology/actions/submitHsProposal.ts",
+      "sha256": "96b330e88dd27c1957d357a32e4005bb6109731934a535273b5291ce350097bb"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyTariffRate.ts",
+      "sha256": "ffb3455b947c48c3e6f3530b316432d74b4b7865e5333122bdb71721f3e38659"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "78eb60cab72179d4ac8916f055efd8447bce432e64da04488f12a0c9dacd8af1"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "21992c3ac7014045e81f43ab220d3eae42f6ad97e8cac5d66eb01767980eb998"
+    },
+    {
+      "path": "sdk/ontology/objects/BorderOperation.ts",
+      "sha256": "feceb4e0d8d267fdf8c217a9cbfad2642bfa1af53fd1a92ba760ba4126c4794f"
+    },
+    {
+      "path": "sdk/ontology/objects/DisputeRecord.ts",
+      "sha256": "8eb6ffd94ef28b732ee4576d9da23dead3927131b0a1b93c44491b8c28efb97f"
+    },
+    {
+      "path": "sdk/ontology/objects/HsProposal.ts",
+      "sha256": "bbd4e5712281ccc20b5f7fc73fe5b9a84365e697f743f1afb206cac8a8d7a3f1"
+    },
+    {
+      "path": "sdk/ontology/objects/LandedCostEstimate.ts",
+      "sha256": "9a8d17195bfba6584c35709bb858879d1f3b002c48c15b6d26caad93993c2473"
+    },
+    {
+      "path": "sdk/ontology/objects/SellerCredential.ts",
+      "sha256": "7d5f3a2350e750984b60f58b0f8679aa3ffca6f1c4bf694e020285af97d37a02"
+    },
+    {
+      "path": "sdk/ontology/objects/TariffRateRow.ts",
+      "sha256": "0f0a5c6a5957ad8767fa3b526943fbf55537cc45d7c2eac476a1ae0fcb7e3f26"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

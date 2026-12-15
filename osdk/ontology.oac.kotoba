@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-marketplace-crossborder
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.marketplacecrossborderdispute.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-marketplace-crossborder")
+  (:iri-base "https://itonami.cloud/ns/marketplace-crossborder-dispute#")
+
+  (class :marketplace-crossborder-dispute/LandedCostEstimate
+    (:extends [:kotoba/Resource])
+    (:implements [:marketplace-crossborder-dispute/DomainGovernedArtifact])
+    (:primary-key :marketplace-crossborder-dispute/estimateId)
+    (:required [:marketplace-crossborder-dispute/estimateId :marketplace-crossborder-dispute/totalLandedCost :marketplace-crossborder-dispute/dutyAmount :marketplace-crossborder-dispute/freightAmount :marketplace-crossborder-dispute/handlingAmount :marketplace-crossborder-dispute/currencyCode :marketplace-crossborder-dispute/rateRowId])
+    (:invariant "Every landed cost estimate must be backed by at least one tariff rate row with a non-null rateSource and rateAsOf; an unattributed, undated")
+    (:meaning "governor"))
+
+  (class :marketplace-crossborder-dispute/TariffRateRow
+    (:extends [:kotoba/Resource])
+    (:implements [:marketplace-crossborder-dispute/DomainGovernedArtifact])
+    (:primary-key :marketplace-crossborder-dispute/rateRowId)
+    (:required [:marketplace-crossborder-dispute/rateRowId :marketplace-crossborder-dispute/hsCode :marketplace-crossborder-dispute/jurisdictionCode :marketplace-crossborder-dispute/ratePercent :marketplace-crossborder-dispute/rateSource :marketplace-crossborder-dispute/rateAsOf :marketplace-crossborder-dispute/treatyCode])
+    (:invariant "No automated party adjudicates a dispute; disputes are intake only and classification is a candidate until a human accepts it.")
+    (:meaning "boundary"))
+
+  (class :marketplace-crossborder-dispute/HsProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:marketplace-crossborder-dispute/DomainGovernedArtifact])
+    (:primary-key :marketplace-crossborder-dispute/proposalId)
+    (:required [:marketplace-crossborder-dispute/proposalId :marketplace-crossborder-dispute/proposedHsCode :marketplace-crossborder-dispute/confidenceScore :marketplace-crossborder-dispute/rationale :marketplace-crossborder-dispute/isAccepted :marketplace-crossborder-dispute/acceptedBy :marketplace-crossborder-dispute/submittedAt])
+    (:invariant "A tariff rate row without a rateSource and rateAsOf is refused — a wrong rate is a financially consequential fabrication.")
+    (:meaning "provenance"))
+
+  (class :marketplace-crossborder-dispute/DisputeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:marketplace-crossborder-dispute/DomainGovernedArtifact])
+    (:primary-key :marketplace-crossborder-dispute/disputeId)
+    (:required [:marketplace-crossborder-dispute/disputeId :marketplace-crossborder-dispute/disputeType :marketplace-crossborder-dispute/disputeDescription :marketplace-crossborder-dispute/disputedAmount :marketplace-crossborder-dispute/currencyCode :marketplace-crossborder-dispute/status :marketplace-crossborder-dispute/openedAt])
+    (:invariant "Border operations follow a defined phase graph; a phase transition is only valid if the current phase permits it.")
+    (:meaning "state-machine"))
+
+  (class :marketplace-crossborder-dispute/BorderOperation
+    (:extends [:kotoba/Resource])
+    (:implements [:marketplace-crossborder-dispute/DomainGovernedArtifact])
+    (:primary-key :marketplace-crossborder-dispute/operationId)
+    (:required [:marketplace-crossborder-dispute/operationId :marketplace-crossborder-dispute/originJurisdiction :marketplace-crossborder-dispute/destinationJurisdiction :marketplace-crossborder-dispute/currentPhase :marketplace-crossborder-dispute/estimatedArrival :marketplace-crossborder-dispute/actualArrival :marketplace-crossborder-dispute/isCleared :marketplace-crossborder-dispute/estimateId :marketplace-crossborder-dispute/proposalId :marketplace-crossborder-dispute/disputeId :marketplace-crossborder-dispute/credentialId])
+    (:invariant "Every marketplace actor writes into one shared ref because a Datalog join reaches exactly one ref; orders are joined against the credential")
+    (:meaning "join-key"))
+
+  (class :marketplace-crossborder-dispute/SellerCredential
+    (:extends [:kotoba/Resource])
+    (:implements [:marketplace-crossborder-dispute/DomainGovernedArtifact])
+    (:primary-key :marketplace-crossborder-dispute/credentialId)
+    (:required [:marketplace-crossborder-dispute/credentialId :marketplace-crossborder-dispute/sellerName :marketplace-crossborder-dispute/jurisdictionCode :marketplace-crossborder-dispute/isVerified :marketplace-crossborder-dispute/issuedAt :marketplace-crossborder-dispute/expiresAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A credential that admitted a seller to the marketplace; orders are joined against the credential that admitted their seller."))
+
+  (relation :marketplace-crossborder-dispute/estimateForOperation
+    (:from :marketplace-crossborder-dispute/LandedCostEstimate)
+    (:to :marketplace-crossborder-dispute/BorderOperation)
+    (:foreign-key :marketplace-crossborder-dispute/estimateId))
+
+  (relation :marketplace-crossborder-dispute/rateRowSupportsEstimate
+    (:from :marketplace-crossborder-dispute/TariffRateRow)
+    (:to :marketplace-crossborder-dispute/LandedCostEstimate)
+    (:foreign-key :marketplace-crossborder-dispute/rateRowId))
+
+  (relation :marketplace-crossborder-dispute/proposalForOperation
+    (:from :marketplace-crossborder-dispute/HsProposal)
+    (:to :marketplace-crossborder-dispute/BorderOperation)
+    (:foreign-key :marketplace-crossborder-dispute/proposalId))
+
+  (relation :marketplace-crossborder-dispute/disputeForOperation
+    (:from :marketplace-crossborder-dispute/DisputeRecord)
+    (:to :marketplace-crossborder-dispute/BorderOperation)
+    (:foreign-key :marketplace-crossborder-dispute/disputeId))
+
+  (relation :marketplace-crossborder-dispute/credentialAdmittedOperation
+    (:from :marketplace-crossborder-dispute/SellerCredential)
+    (:to :marketplace-crossborder-dispute/BorderOperation)
+    (:foreign-key :marketplace-crossborder-dispute/credentialId))
+
+  (action :marketplace-crossborder-dispute/compute-landed-cost
+    (:target :marketplace-crossborder-dispute/LandedCostEstimate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Computes a landed cost estimate for a border operation using attributed tariff rate rows."))
+
+  (action :marketplace-crossborder-dispute/submit-hs-proposal
+    (:target :marketplace-crossborder-dispute/HsProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a proposed Harmonized System classification for review by a human operator."))
+
+  (action :marketplace-crossborder-dispute/open-dispute
+    (:target :marketplace-crossborder-dispute/DisputeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Opens a new dispute record for intake; no automated party decides the dispute."))
+
+  (action :marketplace-crossborder-dispute/verify-tariff-rate
+    (:target :marketplace-crossborder-dispute/TariffRateRow)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a tariff rate row as verified by an operator, confirming its source and as-of date."))
+
+  (action :marketplace-crossborder-dispute/advance-border-phase
+    (:target :marketplace-crossborder-dispute/BorderOperation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Advances the current phase of a border operation through the operation graph."))
+
+)
