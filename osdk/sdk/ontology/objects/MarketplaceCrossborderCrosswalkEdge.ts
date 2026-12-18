@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BorderOperation } from './BorderOperation.js';
+import type { MarketplaceCrossborderConceptNode } from './MarketplaceCrossborderConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,45 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace HsProposal {
+export namespace MarketplaceCrossborderCrosswalkEdge {
   export type PropertyKeys =
-    | 'acceptedBy'
-    | 'confidenceScore'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAccepted'
-    | 'proposalId'
-    | 'proposedHsCode'
-    | 'rationale'
-    | 'submittedAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly proposals: BorderOperation.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<MarketplaceCrossborderConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AcceptedBy'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly acceptedBy: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'ConceptNodeId'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,33 +82,33 @@ export namespace HsProposal {
     /**
      *   property status: active
      *
-     *   display name: 'IsAccepted'
+     *   display name: 'MappingRelation'
      */
-    readonly isAccepted: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly proposalId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposedHsCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proposedHsCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Rationale'
+     *   display name: 'TargetConceptCode'
      */
-    readonly rationale: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,38 @@ export namespace HsProposal {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<HsProposal, HsProposal.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<
+    MarketplaceCrossborderCrosswalkEdge,
+    MarketplaceCrossborderCrosswalkEdge.ObjectSet
+  > {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HsProposal.Props = keyof HsProposal.Props,
-  > = $Osdk.Instance<HsProposal, OPTIONS, K>;
+    K extends keyof MarketplaceCrossborderCrosswalkEdge.Props = keyof MarketplaceCrossborderCrosswalkEdge.Props,
+  > = $Osdk.Instance<MarketplaceCrossborderCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HsProposal.Props = keyof HsProposal.Props,
+    K extends keyof MarketplaceCrossborderCrosswalkEdge.Props = keyof MarketplaceCrossborderCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface HsProposal extends $ObjectTypeDefinition {
+export interface MarketplaceCrossborderCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'HsProposal';
-  primaryKeyApiName: 'proposalId';
+  apiName: 'MarketplaceCrossborderCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: HsProposal.ObjectSet;
-    props: HsProposal.Props;
-    linksType: HsProposal.Links;
-    strictProps: HsProposal.StrictProps;
-    requiredProps: 'proposalId';
-    apiName: 'HsProposal';
-    description: 'A proposed Harmonized System classification for a product; classification is a candidate until a human accepts it.';
-    displayName: 'HS Classification Proposal';
+    objectSet: MarketplaceCrossborderCrosswalkEdge.ObjectSet;
+    props: MarketplaceCrossborderCrosswalkEdge.Props;
+    linksType: MarketplaceCrossborderCrosswalkEdge.Links;
+    strictProps: MarketplaceCrossborderCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'MarketplaceCrossborderCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting MARKETPLACE-CROSSBORDER concepts to external registries.';
+    displayName: 'MARKETPLACE-CROSSBORDER Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,36 +163,42 @@ export interface HsProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      proposals: $ObjectMetadata.Link<BorderOperation, true>;
+      sourceConcept: $ObjectMetadata.Link<MarketplaceCrossborderConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'proposalId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AcceptedBy'
+       *   display name: 'CanonicalTargetId'
        */
-      acceptedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'ConceptNodeId'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +220,33 @@ export interface HsProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAccepted'
+       *   display name: 'MappingRelation'
        */
-      isAccepted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'OntologyVerificationState'
        */
-      proposalId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedHsCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      proposedHsCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Rationale'
+       *   display name: 'TargetConceptCode'
        */
-      rationale: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'TargetSchemeCode'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +260,23 @@ export interface HsProposal extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.HsProposal';
+    rid: 'ri.MarketplaceCrossborderCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'proposalId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const HsProposal = {
+export const MarketplaceCrossborderCrosswalkEdge = {
   type: 'object',
-  apiName: 'HsProposal',
+  apiName: 'MarketplaceCrossborderCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'proposalId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.HsProposal',
+    rid: 'ri.MarketplaceCrossborderCrosswalkEdge',
   },
-} satisfies HsProposal & { internalDoNotUseMetadata: { rid: string } } as HsProposal;
+} satisfies MarketplaceCrossborderCrosswalkEdge & {
+  internalDoNotUseMetadata: { rid: string };
+} as MarketplaceCrossborderCrosswalkEdge;

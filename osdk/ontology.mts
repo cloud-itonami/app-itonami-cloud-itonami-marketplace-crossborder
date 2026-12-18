@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,334 +34,327 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-cloud-itonami-marketplace-crossborder under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.BunruiTaikeiScheme",
+  displayName: "Bunrui Taikei Scheme",
+  pluralDisplayName: "Bunrui Taikei Schemes",
+  primaryKeyPropertyApiName: "schemeId",
+  titlePropertyApiName: "schemeId",
+  properties: [
+    { apiName: "schemeId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objLandedCostEstimate = defineObject({
-  apiName: "LandedCostEstimate",
-  displayName: "Landed Cost Estimate",
-  pluralDisplayName: "Landed Cost Estimates",
-  description: "A computed estimate of what an item really costs to land across a border, including duty, freight, and handling.",
-  primaryKeyPropertyApiName: "estimateId",
-  titlePropertyApiName: "estimateId",
+export const objMarketplaceCrossborderSchemeEntry = defineObject({
+  apiName: "MarketplaceCrossborderSchemeEntry",
+  displayName: "MARKETPLACE-CROSSBORDER Scheme Entry",
+  pluralDisplayName: "MARKETPLACE-CROSSBORDER Scheme Entrys",
+  description: "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (MARKETPLACE-CROSSBORDER).",
+  primaryKeyPropertyApiName: "schemeEntryId",
+  titlePropertyApiName: "schemeEntryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    estimateId: str(),
-    totalLandedCost: dbl(),
-    dutyAmount: dbl(),
-    freightAmount: dbl(),
-    handlingAmount: dbl(),
-    currencyCode: str(),
-    rateRowId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    schemeCode: str(),
+    canonicalParentScheme: str(),
+    codebookDigest: str(),
+    revisionLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objTariffRateRow = defineObject({
-  apiName: "TariffRateRow",
-  displayName: "Tariff Rate Row",
-  pluralDisplayName: "Tariff Rate Rows",
-  description: "An operator-input tariff rate row; every rate must carry a source and an as-of date or it is refused.",
-  primaryKeyPropertyApiName: "rateRowId",
-  titlePropertyApiName: "rateRowId",
+export const objMarketplaceCrossborderConceptNode = defineObject({
+  apiName: "MarketplaceCrossborderConceptNode",
+  displayName: "MARKETPLACE-CROSSBORDER Concept Node",
+  pluralDisplayName: "MARKETPLACE-CROSSBORDER Concept Nodes",
+  description: "Deterministic classification node implementing oac.ContentAddressedArtifact.",
+  primaryKeyPropertyApiName: "conceptNodeId",
+  titlePropertyApiName: "conceptNodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    rateRowId: str(),
-    hsCode: str(),
-    jurisdictionCode: str(),
-    ratePercent: dbl(),
-    rateSource: str(),
-    rateAsOf: ts(),
-    treatyCode: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    conceptNodeId: str(),
+    classificationCode: str(),
+    canonicalLabel: str(),
+    hierarchyDepth: int(),
+    parentConceptCode: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objHsProposal = defineObject({
-  apiName: "HsProposal",
-  displayName: "HS Classification Proposal",
-  pluralDisplayName: "HS Classification Proposals",
-  description: "A proposed Harmonized System classification for a product; classification is a candidate until a human accepts it.",
-  primaryKeyPropertyApiName: "proposalId",
-  titlePropertyApiName: "proposalId",
+export const objMarketplaceCrossborderCrosswalkEdge = defineObject({
+  apiName: "MarketplaceCrossborderCrosswalkEdge",
+  displayName: "MARKETPLACE-CROSSBORDER Crosswalk Edge",
+  pluralDisplayName: "MARKETPLACE-CROSSBORDER Crosswalk Edges",
+  description: "Deterministic typed crosswalk link connecting MARKETPLACE-CROSSBORDER concepts to external registries.",
+  primaryKeyPropertyApiName: "crosswalkEdgeId",
+  titlePropertyApiName: "crosswalkEdgeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    proposalId: str(),
-    proposedHsCode: str(),
-    confidenceScore: dbl(),
-    rationale: str(),
-    isAccepted: bool(),
-    acceptedBy: str(),
-    submittedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    crosswalkEdgeId: str(),
+    targetSchemeCode: str(),
+    targetConceptCode: str(),
+    mappingRelation: str(),
+    conceptNodeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objDisputeRecord = defineObject({
-  apiName: "DisputeRecord",
-  displayName: "Dispute Record",
-  pluralDisplayName: "Dispute Records",
-  description: "An intake-only record of a buyer dispute; no automated party decides a dispute.",
-  primaryKeyPropertyApiName: "disputeId",
-  titlePropertyApiName: "disputeId",
+export const objMarketplaceCrossborderReceipt = defineObject({
+  apiName: "MarketplaceCrossborderReceipt",
+  displayName: "MARKETPLACE-CROSSBORDER Yataverse Receipt",
+  pluralDisplayName: "MARKETPLACE-CROSSBORDER Yataverse Receipts",
+  description: "Content-addressed CARv2 / B2 persistence receipt for MARKETPLACE-CROSSBORDER.",
+  primaryKeyPropertyApiName: "receiptId",
+  titlePropertyApiName: "receiptId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    disputeId: str(),
-    disputeType: str(),
-    disputeDescription: str(),
-    disputedAmount: dbl(),
-    currencyCode: str(),
-    status: str(),
-    openedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    receiptId: str(),
+    rootCid: str(),
+    storageBackend: str(),
+    verifiedAt: ts(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objBorderOperation = defineObject({
-  apiName: "BorderOperation",
-  displayName: "Border Operation",
-  pluralDisplayName: "Border Operations",
-  description: "A cross-border operation tracking the movement of goods through a border checkpoint.",
-  primaryKeyPropertyApiName: "operationId",
-  titlePropertyApiName: "operationId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    operationId: str(),
-    originJurisdiction: str(),
-    destinationJurisdiction: str(),
-    currentPhase: str(),
-    estimatedArrival: ts(),
-    actualArrival: ts(),
-    isCleared: bool(),
-    estimateId: str(),
-    proposalId: str(),
-    disputeId: str(),
-    credentialId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objSellerCredential = defineObject({
-  apiName: "SellerCredential",
-  displayName: "Seller Credential",
-  pluralDisplayName: "Seller Credentials",
-  description: "A credential that admitted a seller to the marketplace; orders are joined against the credential that admitted their seller.",
-  primaryKeyPropertyApiName: "credentialId",
-  titlePropertyApiName: "credentialId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    credentialId: str(),
-    sellerName: str(),
-    jurisdictionCode: str(),
-    isVerified: bool(),
-    issuedAt: ts(),
-    expiresAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkEstimateForOperation = defineLink({
-  apiName: "estimateForOperation",
+export const linkSchemeToConceptNodes = defineLink({
+  apiName: "schemeToConceptNodes",
   one: {
-    object: objLandedCostEstimate,
+    object: objMarketplaceCrossborderSchemeEntry,
     metadata: {
-      apiName: "estimates",
-      displayName: "estimates",
-      pluralDisplayName: "estimates",
+      apiName: "conceptNodes",
+      displayName: "conceptNodes",
+      pluralDisplayName: "conceptNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objBorderOperation,
+    object: objMarketplaceCrossborderConceptNode,
     metadata: {
-      apiName: "operation",
-      displayName: "operation",
-      pluralDisplayName: "operation",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "estimateId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkRateRowSupportsEstimate = defineLink({
-  apiName: "rateRowSupportsEstimate",
+export const linkConceptToCrosswalkEdges = defineLink({
+  apiName: "conceptToCrosswalkEdges",
   one: {
-    object: objTariffRateRow,
+    object: objMarketplaceCrossborderConceptNode,
     metadata: {
-      apiName: "supportingRateRows",
-      displayName: "supportingRateRows",
-      pluralDisplayName: "supportingRateRows",
+      apiName: "crosswalkEdges",
+      displayName: "crosswalkEdges",
+      pluralDisplayName: "crosswalkEdges",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objLandedCostEstimate,
+    object: objMarketplaceCrossborderCrosswalkEdge,
     metadata: {
-      apiName: "estimate",
-      displayName: "estimate",
-      pluralDisplayName: "estimate",
+      apiName: "sourceConcept",
+      displayName: "sourceConcept",
+      pluralDisplayName: "sourceConcept",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "rateRowId",
+  manyForeignKeyProperty: "conceptNodeId",
 });
 
-export const linkProposalForOperation = defineLink({
-  apiName: "proposalForOperation",
+export const linkSchemeToReceipts = defineLink({
+  apiName: "schemeToReceipts",
   one: {
-    object: objHsProposal,
+    object: objMarketplaceCrossborderSchemeEntry,
     metadata: {
-      apiName: "proposals",
-      displayName: "proposals",
-      pluralDisplayName: "proposals",
+      apiName: "persistenceReceipts",
+      displayName: "persistenceReceipts",
+      pluralDisplayName: "persistenceReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objBorderOperation,
+    object: objMarketplaceCrossborderReceipt,
     metadata: {
-      apiName: "operationRef3",
-      displayName: "operationRef3",
-      pluralDisplayName: "operationRef3",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "proposalId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkDisputeForOperation = defineLink({
-  apiName: "disputeForOperation",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "marketplaceCrossborderToRepositoryAnchor",
   one: {
-    object: objDisputeRecord,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "disputes",
-      displayName: "disputes",
-      pluralDisplayName: "disputes",
+      apiName: "marketplaceCrossborderGovernedRecords",
+      displayName: "marketplaceCrossborderGovernedRecords",
+      pluralDisplayName: "marketplaceCrossborderGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objBorderOperation,
+    object: objMarketplaceCrossborderSchemeEntry,
     metadata: {
-      apiName: "operationRef4",
-      displayName: "operationRef4",
-      pluralDisplayName: "operationRef4",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "disputeId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkCredentialAdmittedOperation = defineLink({
-  apiName: "credentialAdmittedOperation",
+export const linkToCanonicalParent = defineLink({
+  apiName: "marketplaceCrossborderToCanonicalParent",
   one: {
-    object: objSellerCredential,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "credentials",
-      displayName: "credentials",
-      pluralDisplayName: "credentials",
+      apiName: "marketplaceCrossborderSchemeItems",
+      displayName: "marketplaceCrossborderSchemeItems",
+      pluralDisplayName: "marketplaceCrossborderSchemeItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objBorderOperation,
+    object: objMarketplaceCrossborderSchemeEntry,
     metadata: {
-      apiName: "operationRef5",
-      displayName: "operationRef5",
-      pluralDisplayName: "operationRef5",
+      apiName: "canonicalScheme",
+      displayName: "canonicalScheme",
+      pluralDisplayName: "canonicalScheme",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "credentialId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionComputeLandedCost = defineCreateObjectAction({
-  objectType: objLandedCostEstimate,
-  apiName: "compute-landed-cost",
-  displayName: "Compute Landed Cost",
-  description: "Computes a landed cost estimate for a border operation using attributed tariff rate rows.",
+export const actionConfirmTaxonomyScheme = defineCreateObjectAction({
+  objectType: objMarketplaceCrossborderSchemeEntry,
+  apiName: "confirm-taxonomy-scheme",
+  displayName: "Confirm Taxonomy Scheme",
+  description: "Confirm MARKETPLACE-CROSSBORDER scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
   status: "active",
   parameterConfiguration: {
-    estimateId: reqStr(),
-    totalLandedCost: reqDbl(),
-    dutyAmount: reqDbl(),
-    freightAmount: reqDbl(),
+    schemeEntryId: reqStr(),
+    schemeCode: reqStr(),
+    canonicalParentScheme: reqStr(),
+    codebookDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -367,17 +363,17 @@ export const actionComputeLandedCost = defineCreateObjectAction({
   },
 });
 
-export const actionSubmitHsProposal = defineCreateObjectAction({
-  objectType: objHsProposal,
-  apiName: "submit-hs-proposal",
-  displayName: "Submit HS Proposal",
-  description: "Submits a proposed Harmonized System classification for review by a human operator.",
+export const actionRegisterConceptNode = defineCreateObjectAction({
+  objectType: objMarketplaceCrossborderConceptNode,
+  apiName: "register-concept-node",
+  displayName: "Register Concept Node",
+  description: "Deterministically register a MARKETPLACE-CROSSBORDER concept node from the official codebook.",
   status: "active",
   parameterConfiguration: {
-    proposalId: reqStr(),
-    proposedHsCode: reqStr(),
-    confidenceScore: reqDbl(),
-    rationale: reqStr(),
+    conceptNodeId: reqStr(),
+    classificationCode: reqStr(),
+    canonicalLabel: reqStr(),
+    hierarchyDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -386,55 +382,17 @@ export const actionSubmitHsProposal = defineCreateObjectAction({
   },
 });
 
-export const actionOpenDispute = defineCreateObjectAction({
-  objectType: objDisputeRecord,
-  apiName: "open-dispute",
-  displayName: "Open Dispute",
-  description: "Opens a new dispute record for intake; no automated party decides the dispute.",
+export const actionRecordCrosswalkEdge = defineCreateObjectAction({
+  objectType: objMarketplaceCrossborderCrosswalkEdge,
+  apiName: "record-crosswalk-edge",
+  displayName: "Record Crosswalk Edge",
+  description: "Record a verified crosswalk edge from MARKETPLACE-CROSSBORDER.",
   status: "active",
   parameterConfiguration: {
-    disputeId: reqStr(),
-    disputeType: reqStr(),
-    disputeDescription: reqStr(),
-    disputedAmount: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionVerifyTariffRate = defineCreateObjectAction({
-  objectType: objTariffRateRow,
-  apiName: "verify-tariff-rate",
-  displayName: "Verify Tariff Rate",
-  description: "Marks a tariff rate row as verified by an operator, confirming its source and as-of date.",
-  status: "active",
-  parameterConfiguration: {
-    rateRowId: reqStr(),
-    hsCode: reqStr(),
-    jurisdictionCode: reqStr(),
-    ratePercent: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionAdvanceBorderPhase = defineCreateObjectAction({
-  objectType: objBorderOperation,
-  apiName: "advance-border-phase",
-  displayName: "Advance Border Phase",
-  description: "Advances the current phase of a border operation through the operation graph.",
-  status: "active",
-  parameterConfiguration: {
-    operationId: reqStr(),
-    originJurisdiction: reqStr(),
-    destinationJurisdiction: reqStr(),
-    currentPhase: reqStr(),
+    crosswalkEdgeId: reqStr(),
+    targetSchemeCode: reqStr(),
+    targetConceptCode: reqStr(),
+    mappingRelation: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

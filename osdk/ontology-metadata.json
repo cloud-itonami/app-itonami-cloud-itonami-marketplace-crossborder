@@ -1,23 +1,41 @@
 {
   "actionTypes": {
-    "advance-border-phase": {
-      "apiName": "advance-border-phase",
-      "description": "Advances the current phase of a border operation through the operation graph.",
-      "displayName": "Advance Border Phase",
+    "confirm-taxonomy-scheme": {
+      "apiName": "confirm-taxonomy-scheme",
+      "description": "Confirm MARKETPLACE-CROSSBORDER scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
+      "displayName": "Confirm Taxonomy Scheme",
       "operations": [
         {
-          "objectTypeApiName": "BorderOperation",
+          "objectTypeApiName": "MarketplaceCrossborderSchemeEntry",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "actualArrival": {
+        "canonicalParentScheme": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ActualArrival",
+          "displayName": "CanonicalParentScheme",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
+          "typeClasses": []
+        },
+        "codebookDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CodebookDigest",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -29,42 +47,6 @@
           "required": true,
           "typeClasses": []
         },
-        "credentialId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CredentialId",
-          "required": false,
-          "typeClasses": []
-        },
-        "currentPhase": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CurrentPhase",
-          "required": true,
-          "typeClasses": []
-        },
-        "destinationJurisdiction": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DestinationJurisdiction",
-          "required": true,
-          "typeClasses": []
-        },
-        "disputeId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DisputeId",
-          "required": false,
-          "typeClasses": []
-        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
@@ -72,24 +54,6 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
-          "typeClasses": []
-        },
-        "estimateId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EstimateId",
-          "required": false,
-          "typeClasses": []
-        },
-        "estimatedArrival": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "EstimatedArrival",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -154,40 +118,49 @@
             }
           }
         },
-        "isCleared": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsCleared",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "operationId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OperationId",
-          "required": true,
-          "typeClasses": []
-        },
-        "originJurisdiction": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "OriginJurisdiction",
-          "required": true,
-          "typeClasses": []
-        },
-        "proposalId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ProposalId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
+          "typeClasses": []
+        },
+        "revisionLabel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RevisionLabel",
+          "required": false,
+          "typeClasses": []
+        },
+        "schemeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "schemeEntryId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SchemeEntryId",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -209,20 +182,38 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.advance-border-phase",
+      "rid": "ri.action.confirm-taxonomy-scheme",
       "status": "ACTIVE"
     },
-    "compute-landed-cost": {
-      "apiName": "compute-landed-cost",
-      "description": "Computes a landed cost estimate for a border operation using attributed tariff rate rows.",
-      "displayName": "Compute Landed Cost",
+    "record-crosswalk-edge": {
+      "apiName": "record-crosswalk-edge",
+      "description": "Record a verified crosswalk edge from MARKETPLACE-CROSSBORDER.",
+      "displayName": "Record Crosswalk Edge",
       "operations": [
         {
-          "objectTypeApiName": "LandedCostEstimate",
+          "objectTypeApiName": "MarketplaceCrossborderCrosswalkEdge",
           "type": "createObject"
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "conceptNodeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConceptNodeId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -232,21 +223,12 @@
           "required": true,
           "typeClasses": []
         },
-        "currencyCode": {
+        "crosswalkEdgeId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CurrencyCode",
-          "required": false,
-          "typeClasses": []
-        },
-        "dutyAmount": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "DutyAmount",
+          "displayName": "CrosswalkEdgeId",
           "required": true,
           "typeClasses": []
         },
@@ -256,15 +238,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "estimateId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EstimateId",
           "required": true,
           "typeClasses": []
         },
@@ -294,15 +267,6 @@
               }
             }
           }
-        },
-        "freightAmount": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "FreightAmount",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -339,30 +303,48 @@
             }
           }
         },
-        "handlingAmount": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "HandlingAmount",
-          "required": false,
-          "typeClasses": []
-        },
-        "rateRowId": {
+        "mappingRelation": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RateRowId",
+          "displayName": "MappingRelation",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "totalLandedCost": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TotalLandedCost",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetConceptCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetConceptCode",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetSchemeCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetSchemeCode",
           "required": true,
           "typeClasses": []
         },
@@ -385,211 +367,53 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.compute-landed-cost",
+      "rid": "ri.action.record-crosswalk-edge",
       "status": "ACTIVE"
     },
-    "open-dispute": {
-      "apiName": "open-dispute",
-      "description": "Opens a new dispute record for intake; no automated party decides the dispute.",
-      "displayName": "Open Dispute",
+    "register-concept-node": {
+      "apiName": "register-concept-node",
+      "description": "Deterministically register a MARKETPLACE-CROSSBORDER concept node from the official codebook.",
+      "displayName": "Register Concept Node",
       "operations": [
         {
-          "objectTypeApiName": "DisputeRecord",
+          "objectTypeApiName": "MarketplaceCrossborderConceptNode",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "currencyCode": {
+        "canonicalLabel": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CurrencyCode",
+          "displayName": "CanonicalLabel",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
-        "disputeDescription": {
+        "classificationCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DisputeDescription",
+          "displayName": "ClassificationCode",
           "required": true,
           "typeClasses": []
         },
-        "disputeId": {
+        "conceptNodeId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DisputeId",
-          "required": true,
-          "typeClasses": []
-        },
-        "disputeType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DisputeType",
-          "required": true,
-          "typeClasses": []
-        },
-        "disputedAmount": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "DisputedAmount",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "openedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "OpenedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "status": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Status",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.open-dispute",
-      "status": "ACTIVE"
-    },
-    "submit-hs-proposal": {
-      "apiName": "submit-hs-proposal",
-      "description": "Submits a proposed Harmonized System classification for review by a human operator.",
-      "displayName": "Submit HS Proposal",
-      "operations": [
-        {
-          "objectTypeApiName": "HsProposal",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "acceptedBy": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "AcceptedBy",
-          "required": false,
-          "typeClasses": []
-        },
-        "confidenceScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ConfidenceScore",
+          "displayName": "ConceptNodeId",
           "required": true,
           "typeClasses": []
         },
@@ -673,224 +497,48 @@
             }
           }
         },
-        "isAccepted": {
+        "hierarchyDepth": {
           "dataType": {
-            "type": "boolean"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "IsAccepted",
+          "displayName": "HierarchyDepth",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "proposalId": {
+        "parentConceptCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProposalId",
-          "required": true,
-          "typeClasses": []
-        },
-        "proposedHsCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ProposedHsCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "rationale": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Rationale",
-          "required": true,
-          "typeClasses": []
-        },
-        "submittedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "SubmittedAt",
+          "displayName": "ParentConceptCode",
           "required": false,
           "typeClasses": []
         },
-        "updatedAt": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "UpdatedAt",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "validationDigest": {
+        "schemeEntryId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.submit-hs-proposal",
-      "status": "ACTIVE"
-    },
-    "verify-tariff-rate": {
-      "apiName": "verify-tariff-rate",
-      "description": "Marks a tariff rate row as verified by an operator, confirming its source and as-of date.",
-      "displayName": "Verify Tariff Rate",
-      "operations": [
-        {
-          "objectTypeApiName": "TariffRateRow",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "hsCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "HsCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "jurisdictionCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "JurisdictionCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "rateAsOf": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "RateAsOf",
-          "required": false,
-          "typeClasses": []
-        },
-        "ratePercent": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "RatePercent",
-          "required": true,
-          "typeClasses": []
-        },
-        "rateRowId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RateRowId",
-          "required": true,
-          "typeClasses": []
-        },
-        "rateSource": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RateSource",
-          "required": false,
-          "typeClasses": []
-        },
-        "treatyCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TreatyCode",
+          "displayName": "SchemeEntryId",
           "required": false,
           "typeClasses": []
         },
@@ -913,123 +561,115 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.verify-tariff-rate",
+      "rid": "ri.action.register-concept-node",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-cloud-itonami-marketplace-crossborder under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
-    "BorderOperation": {
+    "MarketplaceCrossborderConceptNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1038,62 +678,79 @@
       },
       "linkTypes": [
         {
-          "apiName": "operation",
+          "apiName": "schemeEntry",
           "cardinality": "ONE",
-          "displayName": "operation",
-          "foreignKeyPropertyApiName": "estimateId",
-          "linkTypeRid": "ri.LandedCostEstimate.estimate-for-operation.BorderOperation",
-          "objectTypeApiName": "LandedCostEstimate",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.MarketplaceCrossborderSchemeEntry.scheme-to-concept-nodes.MarketplaceCrossborderConceptNode",
+          "objectTypeApiName": "MarketplaceCrossborderSchemeEntry",
           "status": "ACTIVE"
         },
         {
-          "apiName": "operationRef3",
-          "cardinality": "ONE",
-          "displayName": "operationRef3",
-          "foreignKeyPropertyApiName": "proposalId",
-          "linkTypeRid": "ri.HsProposal.proposal-for-operation.BorderOperation",
-          "objectTypeApiName": "HsProposal",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "operationRef4",
-          "cardinality": "ONE",
-          "displayName": "operationRef4",
-          "foreignKeyPropertyApiName": "disputeId",
-          "linkTypeRid": "ri.DisputeRecord.dispute-for-operation.BorderOperation",
-          "objectTypeApiName": "DisputeRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "operationRef5",
-          "cardinality": "ONE",
-          "displayName": "operationRef5",
-          "foreignKeyPropertyApiName": "credentialId",
-          "linkTypeRid": "ri.SellerCredential.credential-admitted-operation.BorderOperation",
-          "objectTypeApiName": "SellerCredential",
+          "apiName": "crosswalkEdges",
+          "cardinality": "MANY",
+          "displayName": "crosswalkEdges",
+          "linkTypeRid": "ri.MarketplaceCrossborderConceptNode.concept-to-crosswalk-edges.MarketplaceCrossborderCrosswalkEdge",
+          "objectTypeApiName": "MarketplaceCrossborderCrosswalkEdge",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "BorderOperation",
+        "apiName": "MarketplaceCrossborderConceptNode",
         "datasources": [],
-        "description": "A cross-border operation tracking the movement of goods through a border checkpoint.",
-        "displayName": "Border Operation",
+        "description": "Deterministic classification node implementing oac.ContentAddressedArtifact.",
+        "displayName": "MARKETPLACE-CROSSBORDER Concept Node",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "operationId",
+        "primaryKey": "conceptNodeId",
         "properties": {
-          "actualArrival": {
+          "canonicalLabel": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ActualArrival",
-            "rid": "ri.BorderOperation.actualArrival",
+            "displayName": "CanonicalLabel",
+            "rid": "ri.MarketplaceCrossborderConceptNode.canonicalLabel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MarketplaceCrossborderConceptNode.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "classificationCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ClassificationCode",
+            "rid": "ri.MarketplaceCrossborderConceptNode.classificationCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conceptNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConceptNodeId",
+            "rid": "ri.MarketplaceCrossborderConceptNode.conceptNodeId",
             "status": {
               "type": "active"
             },
@@ -1105,55 +762,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.BorderOperation.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "credentialId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CredentialId",
-            "rid": "ri.BorderOperation.credentialId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "currentPhase": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CurrentPhase",
-            "rid": "ri.BorderOperation.currentPhase",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "destinationJurisdiction": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DestinationJurisdiction",
-            "rid": "ri.BorderOperation.destinationJurisdiction",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "disputeId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DisputeId",
-            "rid": "ri.BorderOperation.disputeId",
+            "rid": "ri.MarketplaceCrossborderConceptNode.createdAt",
             "status": {
               "type": "active"
             },
@@ -1165,31 +774,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.BorderOperation.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "estimateId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EstimateId",
-            "rid": "ri.BorderOperation.estimateId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "estimatedArrival": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EstimatedArrival",
-            "rid": "ri.BorderOperation.estimatedArrival",
+            "rid": "ri.MarketplaceCrossborderConceptNode.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1201,7 +786,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.BorderOperation.executionMode",
+            "rid": "ri.MarketplaceCrossborderConceptNode.executionMode",
             "status": {
               "type": "active"
             },
@@ -1213,55 +798,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.BorderOperation.governanceStatus",
+            "rid": "ri.MarketplaceCrossborderConceptNode.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCleared": {
+          "hierarchyDepth": {
             "dataType": {
-              "type": "boolean"
+              "type": "integer"
             },
-            "displayName": "IsCleared",
-            "rid": "ri.BorderOperation.isCleared",
+            "displayName": "HierarchyDepth",
+            "rid": "ri.MarketplaceCrossborderConceptNode.hierarchyDepth",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "operationId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "OperationId",
-            "rid": "ri.BorderOperation.operationId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "originJurisdiction": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OriginJurisdiction",
-            "rid": "ri.BorderOperation.originJurisdiction",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MarketplaceCrossborderConceptNode.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proposalId": {
+          "parentConceptCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProposalId",
-            "rid": "ri.BorderOperation.proposalId",
+            "displayName": "ParentConceptCode",
+            "rid": "ri.MarketplaceCrossborderConceptNode.parentConceptCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MarketplaceCrossborderConceptNode.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.MarketplaceCrossborderConceptNode.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -1273,7 +870,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.BorderOperation.updatedAt",
+            "rid": "ri.MarketplaceCrossborderConceptNode.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1285,7 +882,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.BorderOperation.validationDigest",
+            "rid": "ri.MarketplaceCrossborderConceptNode.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1293,16 +890,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.BorderOperation",
+        "rid": "ri.MarketplaceCrossborderConceptNode",
         "status": "ACTIVE",
-        "titleProperty": "operationId"
+        "titleProperty": "conceptNodeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "DisputeRecord": {
+    "MarketplaceCrossborderCrosswalkEdge": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1311,461 +908,71 @@
       },
       "linkTypes": [
         {
-          "apiName": "disputes",
-          "cardinality": "MANY",
-          "displayName": "disputes",
-          "linkTypeRid": "ri.DisputeRecord.dispute-for-operation.BorderOperation",
-          "objectTypeApiName": "BorderOperation",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "DisputeRecord",
-        "datasources": [],
-        "description": "An intake-only record of a buyer dispute; no automated party decides a dispute.",
-        "displayName": "Dispute Record",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "disputeId",
-        "properties": {
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.DisputeRecord.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "currencyCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CurrencyCode",
-            "rid": "ri.DisputeRecord.currencyCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "disputeDescription": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DisputeDescription",
-            "rid": "ri.DisputeRecord.disputeDescription",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "disputeId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DisputeId",
-            "rid": "ri.DisputeRecord.disputeId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "disputeType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DisputeType",
-            "rid": "ri.DisputeRecord.disputeType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "disputedAmount": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "DisputedAmount",
-            "rid": "ri.DisputeRecord.disputedAmount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.DisputeRecord.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.DisputeRecord.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.DisputeRecord.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "openedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "OpenedAt",
-            "rid": "ri.DisputeRecord.openedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "status": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Status",
-            "rid": "ri.DisputeRecord.status",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.DisputeRecord.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.DisputeRecord.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.DisputeRecord",
-        "status": "ACTIVE",
-        "titleProperty": "disputeId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "HsProposal": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "proposals",
-          "cardinality": "MANY",
-          "displayName": "proposals",
-          "linkTypeRid": "ri.HsProposal.proposal-for-operation.BorderOperation",
-          "objectTypeApiName": "BorderOperation",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "HsProposal",
-        "datasources": [],
-        "description": "A proposed Harmonized System classification for a product; classification is a candidate until a human accepts it.",
-        "displayName": "HS Classification Proposal",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "proposalId",
-        "properties": {
-          "acceptedBy": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "AcceptedBy",
-            "rid": "ri.HsProposal.acceptedBy",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "confidenceScore": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ConfidenceScore",
-            "rid": "ri.HsProposal.confidenceScore",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.HsProposal.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.HsProposal.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.HsProposal.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.HsProposal.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isAccepted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsAccepted",
-            "rid": "ri.HsProposal.isAccepted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "proposalId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ProposalId",
-            "rid": "ri.HsProposal.proposalId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "proposedHsCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ProposedHsCode",
-            "rid": "ri.HsProposal.proposedHsCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "rationale": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Rationale",
-            "rid": "ri.HsProposal.rationale",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "submittedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "SubmittedAt",
-            "rid": "ri.HsProposal.submittedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.HsProposal.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.HsProposal.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.HsProposal",
-        "status": "ACTIVE",
-        "titleProperty": "proposalId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "LandedCostEstimate": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "estimates",
-          "cardinality": "MANY",
-          "displayName": "estimates",
-          "linkTypeRid": "ri.LandedCostEstimate.estimate-for-operation.BorderOperation",
-          "objectTypeApiName": "BorderOperation",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "estimate",
+          "apiName": "sourceConcept",
           "cardinality": "ONE",
-          "displayName": "estimate",
-          "foreignKeyPropertyApiName": "rateRowId",
-          "linkTypeRid": "ri.TariffRateRow.rate-row-supports-estimate.LandedCostEstimate",
-          "objectTypeApiName": "TariffRateRow",
+          "displayName": "sourceConcept",
+          "foreignKeyPropertyApiName": "conceptNodeId",
+          "linkTypeRid": "ri.MarketplaceCrossborderConceptNode.concept-to-crosswalk-edges.MarketplaceCrossborderCrosswalkEdge",
+          "objectTypeApiName": "MarketplaceCrossborderConceptNode",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "LandedCostEstimate",
+        "apiName": "MarketplaceCrossborderCrosswalkEdge",
         "datasources": [],
-        "description": "A computed estimate of what an item really costs to land across a border, including duty, freight, and handling.",
-        "displayName": "Landed Cost Estimate",
+        "description": "Deterministic typed crosswalk link connecting MARKETPLACE-CROSSBORDER concepts to external registries.",
+        "displayName": "MARKETPLACE-CROSSBORDER Crosswalk Edge",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "estimateId",
+        "primaryKey": "crosswalkEdgeId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MarketplaceCrossborderCrosswalkEdge.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "conceptNodeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConceptNodeId",
+            "rid": "ri.MarketplaceCrossborderCrosswalkEdge.conceptNodeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.LandedCostEstimate.createdAt",
+            "rid": "ri.MarketplaceCrossborderCrosswalkEdge.createdAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "currencyCode": {
+          "crosswalkEdgeId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CurrencyCode",
-            "rid": "ri.LandedCostEstimate.currencyCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dutyAmount": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "DutyAmount",
-            "rid": "ri.LandedCostEstimate.dutyAmount",
+            "displayName": "CrosswalkEdgeId",
+            "rid": "ri.MarketplaceCrossborderCrosswalkEdge.crosswalkEdgeId",
             "status": {
               "type": "active"
             },
@@ -1777,19 +984,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.LandedCostEstimate.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "estimateId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EstimateId",
-            "rid": "ri.LandedCostEstimate.estimateId",
+            "rid": "ri.MarketplaceCrossborderCrosswalkEdge.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1801,19 +996,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.LandedCostEstimate.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "freightAmount": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "FreightAmount",
-            "rid": "ri.LandedCostEstimate.freightAmount",
+            "rid": "ri.MarketplaceCrossborderCrosswalkEdge.executionMode",
             "status": {
               "type": "active"
             },
@@ -1825,43 +1008,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.LandedCostEstimate.governanceStatus",
+            "rid": "ri.MarketplaceCrossborderCrosswalkEdge.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "handlingAmount": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "HandlingAmount",
-            "rid": "ri.LandedCostEstimate.handlingAmount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "rateRowId": {
+          "mappingRelation": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RateRowId",
-            "rid": "ri.LandedCostEstimate.rateRowId",
+            "displayName": "MappingRelation",
+            "rid": "ri.MarketplaceCrossborderCrosswalkEdge.mappingRelation",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalLandedCost": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "TotalLandedCost",
-            "rid": "ri.LandedCostEstimate.totalLandedCost",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MarketplaceCrossborderCrosswalkEdge.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MarketplaceCrossborderCrosswalkEdge.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetConceptCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetConceptCode",
+            "rid": "ri.MarketplaceCrossborderCrosswalkEdge.targetConceptCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetSchemeCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetSchemeCode",
+            "rid": "ri.MarketplaceCrossborderCrosswalkEdge.targetSchemeCode",
             "status": {
               "type": "active"
             },
@@ -1873,7 +1080,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.LandedCostEstimate.updatedAt",
+            "rid": "ri.MarketplaceCrossborderCrosswalkEdge.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1885,7 +1092,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.LandedCostEstimate.validationDigest",
+            "rid": "ri.MarketplaceCrossborderCrosswalkEdge.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1893,16 +1100,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.LandedCostEstimate",
+        "rid": "ri.MarketplaceCrossborderCrosswalkEdge",
         "status": "ACTIVE",
-        "titleProperty": "estimateId"
+        "titleProperty": "crosswalkEdgeId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "SellerCredential": {
+    "MarketplaceCrossborderReceipt": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1911,46 +1118,47 @@
       },
       "linkTypes": [
         {
-          "apiName": "credentials",
-          "cardinality": "MANY",
-          "displayName": "credentials",
-          "linkTypeRid": "ri.SellerCredential.credential-admitted-operation.BorderOperation",
-          "objectTypeApiName": "BorderOperation",
+          "apiName": "schemeEntry",
+          "cardinality": "ONE",
+          "displayName": "schemeEntry",
+          "foreignKeyPropertyApiName": "schemeEntryId",
+          "linkTypeRid": "ri.MarketplaceCrossborderSchemeEntry.scheme-to-receipts.MarketplaceCrossborderReceipt",
+          "objectTypeApiName": "MarketplaceCrossborderSchemeEntry",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "SellerCredential",
+        "apiName": "MarketplaceCrossborderReceipt",
         "datasources": [],
-        "description": "A credential that admitted a seller to the marketplace; orders are joined against the credential that admitted their seller.",
-        "displayName": "Seller Credential",
+        "description": "Content-addressed CARv2 / B2 persistence receipt for MARKETPLACE-CROSSBORDER.",
+        "displayName": "MARKETPLACE-CROSSBORDER Yataverse Receipt",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "credentialId",
+        "primaryKey": "receiptId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.SellerCredential.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MarketplaceCrossborderReceipt.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "credentialId": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "CredentialId",
-            "rid": "ri.SellerCredential.credentialId",
+            "displayName": "CreatedAt",
+            "rid": "ri.MarketplaceCrossborderReceipt.createdAt",
             "status": {
               "type": "active"
             },
@@ -1962,7 +1170,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.SellerCredential.egressPermitted",
+            "rid": "ri.MarketplaceCrossborderReceipt.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1974,19 +1182,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.SellerCredential.executionMode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "expiresAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "ExpiresAt",
-            "rid": "ri.SellerCredential.expiresAt",
+            "rid": "ri.MarketplaceCrossborderReceipt.executionMode",
             "status": {
               "type": "active"
             },
@@ -1998,55 +1194,79 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.SellerCredential.governanceStatus",
+            "rid": "ri.MarketplaceCrossborderReceipt.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsVerified",
-            "rid": "ri.SellerCredential.isVerified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "issuedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "IssuedAt",
-            "rid": "ri.SellerCredential.issuedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "jurisdictionCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JurisdictionCode",
-            "rid": "ri.SellerCredential.jurisdictionCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MarketplaceCrossborderReceipt.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sellerName": {
+          "receiptId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SellerName",
-            "rid": "ri.SellerCredential.sellerName",
+            "displayName": "ReceiptId",
+            "rid": "ri.MarketplaceCrossborderReceipt.receiptId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MarketplaceCrossborderReceipt.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rootCid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RootCid",
+            "rid": "ri.MarketplaceCrossborderReceipt.rootCid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeEntryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SchemeEntryId",
+            "rid": "ri.MarketplaceCrossborderReceipt.schemeEntryId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "storageBackend": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StorageBackend",
+            "rid": "ri.MarketplaceCrossborderReceipt.storageBackend",
             "status": {
               "type": "active"
             },
@@ -2058,7 +1278,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.SellerCredential.updatedAt",
+            "rid": "ri.MarketplaceCrossborderReceipt.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2070,7 +1290,19 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.SellerCredential.validationDigest",
+            "rid": "ri.MarketplaceCrossborderReceipt.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.MarketplaceCrossborderReceipt.verifiedAt",
             "status": {
               "type": "active"
             },
@@ -2078,16 +1310,16 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.SellerCredential",
+        "rid": "ri.MarketplaceCrossborderReceipt",
         "status": "ACTIVE",
-        "titleProperty": "credentialId"
+        "titleProperty": "receiptId"
       },
       "sharedPropertyTypeMapping": {}
     },
-    "TariffRateRow": {
+    "MarketplaceCrossborderSchemeEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2096,34 +1328,96 @@
       },
       "linkTypes": [
         {
-          "apiName": "supportingRateRows",
+          "apiName": "conceptNodes",
           "cardinality": "MANY",
-          "displayName": "supportingRateRows",
-          "linkTypeRid": "ri.TariffRateRow.rate-row-supports-estimate.LandedCostEstimate",
-          "objectTypeApiName": "LandedCostEstimate",
+          "displayName": "conceptNodes",
+          "linkTypeRid": "ri.MarketplaceCrossborderSchemeEntry.scheme-to-concept-nodes.MarketplaceCrossborderConceptNode",
+          "objectTypeApiName": "MarketplaceCrossborderConceptNode",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "persistenceReceipts",
+          "cardinality": "MANY",
+          "displayName": "persistenceReceipts",
+          "linkTypeRid": "ri.MarketplaceCrossborderSchemeEntry.scheme-to-receipts.MarketplaceCrossborderReceipt",
+          "objectTypeApiName": "MarketplaceCrossborderReceipt",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.marketplace-crossborder-to-repository-anchor.MarketplaceCrossborderSchemeEntry",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalScheme",
+          "cardinality": "ONE",
+          "displayName": "canonicalScheme",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.marketplace-crossborder-to-canonical-parent.MarketplaceCrossborderSchemeEntry",
+          "objectTypeApiName": "oac.BunruiTaikeiScheme",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "TariffRateRow",
+        "apiName": "MarketplaceCrossborderSchemeEntry",
         "datasources": [],
-        "description": "An operator-input tariff rate row; every rate must carry a source and an as-of date or it is refused.",
-        "displayName": "Tariff Rate Row",
+        "description": "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (MARKETPLACE-CROSSBORDER).",
+        "displayName": "MARKETPLACE-CROSSBORDER Scheme Entry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "rateRowId",
+        "primaryKey": "schemeEntryId",
         "properties": {
+          "canonicalParentScheme": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalParentScheme",
+            "rid": "ri.MarketplaceCrossborderSchemeEntry.canonicalParentScheme",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MarketplaceCrossborderSchemeEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "codebookDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CodebookDigest",
+            "rid": "ri.MarketplaceCrossborderSchemeEntry.codebookDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.TariffRateRow.createdAt",
+            "rid": "ri.MarketplaceCrossborderSchemeEntry.createdAt",
             "status": {
               "type": "active"
             },
@@ -2135,7 +1429,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.TariffRateRow.egressPermitted",
+            "rid": "ri.MarketplaceCrossborderSchemeEntry.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -2147,7 +1441,7 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.TariffRateRow.executionMode",
+            "rid": "ri.MarketplaceCrossborderSchemeEntry.executionMode",
             "status": {
               "type": "active"
             },
@@ -2159,91 +1453,67 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.TariffRateRow.governanceStatus",
+            "rid": "ri.MarketplaceCrossborderSchemeEntry.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hsCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "HsCode",
-            "rid": "ri.TariffRateRow.hsCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MarketplaceCrossborderSchemeEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jurisdictionCode": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JurisdictionCode",
-            "rid": "ri.TariffRateRow.jurisdictionCode",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MarketplaceCrossborderSchemeEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rateAsOf": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "RateAsOf",
-            "rid": "ri.TariffRateRow.rateAsOf",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "ratePercent": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "RatePercent",
-            "rid": "ri.TariffRateRow.ratePercent",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "rateRowId": {
+          "revisionLabel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RateRowId",
-            "rid": "ri.TariffRateRow.rateRowId",
+            "displayName": "RevisionLabel",
+            "rid": "ri.MarketplaceCrossborderSchemeEntry.revisionLabel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rateSource": {
+          "schemeCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RateSource",
-            "rid": "ri.TariffRateRow.rateSource",
+            "displayName": "SchemeCode",
+            "rid": "ri.MarketplaceCrossborderSchemeEntry.schemeCode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "treatyCode": {
+          "schemeEntryId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TreatyCode",
-            "rid": "ri.TariffRateRow.treatyCode",
+            "displayName": "SchemeEntryId",
+            "rid": "ri.MarketplaceCrossborderSchemeEntry.schemeEntryId",
             "status": {
               "type": "active"
             },
@@ -2255,7 +1525,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.TariffRateRow.updatedAt",
+            "rid": "ri.MarketplaceCrossborderSchemeEntry.updatedAt",
             "status": {
               "type": "active"
             },
@@ -2267,7 +1537,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.TariffRateRow.validationDigest",
+            "rid": "ri.MarketplaceCrossborderSchemeEntry.validationDigest",
             "status": {
               "type": "active"
             },
@@ -2275,59 +1545,181 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.TariffRateRow",
+        "rid": "ri.MarketplaceCrossborderSchemeEntry",
         "status": "ACTIVE",
-        "titleProperty": "rateRowId"
+        "titleProperty": "schemeEntryId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "marketplaceCrossborderGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "marketplaceCrossborderGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.marketplace-crossborder-to-repository-anchor.MarketplaceCrossborderSchemeEntry",
+          "objectTypeApiName": "MarketplaceCrossborderSchemeEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.BunruiTaikeiScheme": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "marketplaceCrossborderSchemeItems",
+          "cardinality": "MANY",
+          "displayName": "marketplaceCrossborderSchemeItems",
+          "linkTypeRid": "ri.oac.BunruiTaikeiScheme.marketplace-crossborder-to-canonical-parent.MarketplaceCrossborderSchemeEntry",
+          "objectTypeApiName": "MarketplaceCrossborderSchemeEntry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.BunruiTaikeiScheme",
+        "datasources": [],
+        "displayName": "Bunrui Taikei Scheme",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "schemeId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.BunruiTaikeiScheme.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "schemeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.BunruiTaikeiScheme.schemeId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.BunruiTaikeiScheme",
+        "status": "ACTIVE",
+        "titleProperty": "schemeId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCloudItonamiMarketplaceCro",
-    "description": "Ontology for tracking what an item really costs to land across a border and what to do when the buyer says it went wrong, with no automated party filing a declaration or deciding a dispute.",
-    "displayName": "Cross-Border Landed Cost & Dispute Intake",
+    "description": "MARKETPLACE-CROSSBORDER: cloud-itonami-marketplace-crossborder",
+    "displayName": "MARKETPLACE-CROSSBORDER Canonical Taxonomy",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-marketpl-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

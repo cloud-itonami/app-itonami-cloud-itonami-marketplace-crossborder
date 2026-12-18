@@ -1,42 +1,34 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-marketpl-v1",
   "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiMarketplaceCro",
-  "ontologySha256": "3a285e6e89423f360c2a99bef504d71bc6a76f2c2adf69e9610ee09456f3dffb",
-  "ontologyMetadataSha256": "9fe9d49946d5b2a0220fd2c3ba3256705903d76b619b2ed6b260348b6e876e82",
-  "sdkTreeSha256": "3ccecd375f2e8db3dfbd004f82920e2c68d35d4068229a9ccdd4b29c2d1b912d",
-  "fileCount": 19,
+  "ontologySha256": "458bbc4e16e27f18fc17dc6cde0f479b2e6d85ce293152392cbab1eb99b9a0bd",
+  "ontologyMetadataSha256": "ede9fd6be37c36f9a8218b7b98cdb8a87e38ed287c1baaa23ba71b86abf8e904",
+  "sdkTreeSha256": "83b6ad5502ab41ac211e249584abd962c2f299d8d11b3000817c0c3c4a73765a",
+  "fileCount": 17,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "e8387eabf1baef39a67a905a9b609ac5015d9cfb3de633b700032bab58e01627"
+      "sha256": "dedd3d8494109711ae0fbcbcb9b34e3921c7210ef94fb20d212ecb102e862a90"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "604c887e400c2a50962071a4b1fd5405abddf02c51505f635abe840eb842ac86"
+      "sha256": "5eda8f45efac60693804beb729aaae5b9383cb57fd0bc1fe9ca09ec2ebb224bb"
     },
     {
       "path": "sdk/ontology/actions.ts",
-      "sha256": "665c71501f5ee14e682c4a9186d1f3bbb0fe3a4b59276615661cf4f540979c54"
+      "sha256": "086a4b07bcb80a462cb8cf34ac93f890d7179780e6a469707329754b1a516aef"
     },
     {
-      "path": "sdk/ontology/actions/advanceBorderPhase.ts",
-      "sha256": "917113de4c785114bcae61541143cfacbb7b72adcf25116a1c7ca015f4407d57"
+      "path": "sdk/ontology/actions/confirmTaxonomyScheme.ts",
+      "sha256": "8cc7ecc2563b52482954c5edebd99cc273e7a23f015daae2b5dbdfbf7e48ccef"
     },
     {
-      "path": "sdk/ontology/actions/computeLandedCost.ts",
-      "sha256": "2d42a95cacbcf4d5b0a6bbe68f1e1731e95ec1202fc3bc1c616cd6671d9a1f96"
+      "path": "sdk/ontology/actions/recordCrosswalkEdge.ts",
+      "sha256": "db70ade93cc445026672d7b733284d256e18ab94654fb5502f95ba3b8ebe78c2"
     },
     {
-      "path": "sdk/ontology/actions/openDispute.ts",
-      "sha256": "23b5db44d90f6487875e31db29cc0262eaf662390882c8b096db86b181f55012"
-    },
-    {
-      "path": "sdk/ontology/actions/submitHsProposal.ts",
-      "sha256": "96b330e88dd27c1957d357a32e4005bb6109731934a535273b5291ce350097bb"
-    },
-    {
-      "path": "sdk/ontology/actions/verifyTariffRate.ts",
-      "sha256": "ffb3455b947c48c3e6f3530b316432d74b4b7865e5333122bdb71721f3e38659"
+      "path": "sdk/ontology/actions/registerConceptNode.ts",
+      "sha256": "04e870dd18713d21be6e3c34c1bf1ce5f3901626c07009de22c33504fc73092c"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +40,35 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "78eb60cab72179d4ac8916f055efd8447bce432e64da04488f12a0c9dacd8af1"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "21992c3ac7014045e81f43ab220d3eae42f6ad97e8cac5d66eb01767980eb998"
+      "sha256": "85ccbb63c0457762d10d553cfcd3f2e8648f264f9c84630227ecac18294fcb90"
     },
     {
-      "path": "sdk/ontology/objects/BorderOperation.ts",
-      "sha256": "feceb4e0d8d267fdf8c217a9cbfad2642bfa1af53fd1a92ba760ba4126c4794f"
+      "path": "sdk/ontology/objects/BunruiTaikeiScheme.ts",
+      "sha256": "bf2be950c85b8c4fe1133ed8c8a6fe0df6f8d77c4f2b39994e28dc4953794881"
     },
     {
-      "path": "sdk/ontology/objects/DisputeRecord.ts",
-      "sha256": "8eb6ffd94ef28b732ee4576d9da23dead3927131b0a1b93c44491b8c28efb97f"
+      "path": "sdk/ontology/objects/MarketplaceCrossborderConceptNode.ts",
+      "sha256": "02ae2dbddb3b7fca0a4516c965bfcb63c727425e2c259f1bda14f13599a80f12"
     },
     {
-      "path": "sdk/ontology/objects/HsProposal.ts",
-      "sha256": "bbd4e5712281ccc20b5f7fc73fe5b9a84365e697f743f1afb206cac8a8d7a3f1"
+      "path": "sdk/ontology/objects/MarketplaceCrossborderCrosswalkEdge.ts",
+      "sha256": "1bd94235e27c0f27d9aa34d4bd068adcd552001f0837c5800049934741517989"
     },
     {
-      "path": "sdk/ontology/objects/LandedCostEstimate.ts",
-      "sha256": "9a8d17195bfba6584c35709bb858879d1f3b002c48c15b6d26caad93993c2473"
+      "path": "sdk/ontology/objects/MarketplaceCrossborderReceipt.ts",
+      "sha256": "680a8cd0d8fc85584382c71bf1cfd705978ef3185123a8eccc9e239c6048db6b"
     },
     {
-      "path": "sdk/ontology/objects/SellerCredential.ts",
-      "sha256": "7d5f3a2350e750984b60f58b0f8679aa3ffca6f1c4bf694e020285af97d37a02"
+      "path": "sdk/ontology/objects/MarketplaceCrossborderSchemeEntry.ts",
+      "sha256": "d0fc266d64c5c02d688bd51b528625dfe17f217114df44ee73b748f9ad9da8c4"
     },
     {
-      "path": "sdk/ontology/objects/TariffRateRow.ts",
-      "sha256": "0f0a5c6a5957ad8767fa3b526943fbf55537cc45d7c2eac476a1ae0fcb7e3f26"
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "9d0d597789e732bea746bcaeb9157a469b712ea156b7c2b51da2daa32482802a"
     },
     {
       "path": "sdk/ontology/queries.ts",

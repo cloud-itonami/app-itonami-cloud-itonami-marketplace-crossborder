@@ -1,6 +1,6 @@
-export { BorderOperation } from './objects/BorderOperation.js';
-export { DisputeRecord } from './objects/DisputeRecord.js';
-export { HsProposal } from './objects/HsProposal.js';
-export { LandedCostEstimate } from './objects/LandedCostEstimate.js';
-export { SellerCredential } from './objects/SellerCredential.js';
-export { TariffRateRow } from './objects/TariffRateRow.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { MarketplaceCrossborderConceptNode } from './objects/MarketplaceCrossborderConceptNode.js';
+export { MarketplaceCrossborderCrosswalkEdge } from './objects/MarketplaceCrossborderCrosswalkEdge.js';
+export { MarketplaceCrossborderReceipt } from './objects/MarketplaceCrossborderReceipt.js';
+export { MarketplaceCrossborderSchemeEntry } from './objects/MarketplaceCrossborderSchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { LandedCostEstimate } from './LandedCostEstimate.js';
+import type { MarketplaceCrossborderSchemeEntry } from './MarketplaceCrossborderSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TariffRateRow {
+export namespace MarketplaceCrossborderReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hsCode'
-    | 'jurisdictionCode'
-    | 'rateAsOf'
-    | 'ratePercent'
-    | 'rateRowId'
-    | 'rateSource'
-    | 'treatyCode'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly supportingRateRows: LandedCostEstimate.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<MarketplaceCrossborderSchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,45 +70,39 @@ export namespace TariffRateRow {
     /**
      *   property status: active
      *
-     *   display name: 'HsCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hsCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionCode'
+     *   display name: 'ReceiptId'
      */
-    readonly jurisdictionCode: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RateAsOf'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly rateAsOf: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RatePercent'
+     *   display name: 'RootCid'
      */
-    readonly ratePercent: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RateRowId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly rateRowId: $PropType['string'];
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RateSource'
+     *   display name: 'StorageBackend'
      */
-    readonly rateSource: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TreatyCode'
-     */
-    readonly treatyCode: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,47 @@ export namespace TariffRateRow {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TariffRateRow, TariffRateRow.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<
+    MarketplaceCrossborderReceipt,
+    MarketplaceCrossborderReceipt.ObjectSet
+  > {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TariffRateRow.Props = keyof TariffRateRow.Props,
-  > = $Osdk.Instance<TariffRateRow, OPTIONS, K>;
+    K extends keyof MarketplaceCrossborderReceipt.Props = keyof MarketplaceCrossborderReceipt.Props,
+  > = $Osdk.Instance<MarketplaceCrossborderReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TariffRateRow.Props = keyof TariffRateRow.Props,
+    K extends keyof MarketplaceCrossborderReceipt.Props = keyof MarketplaceCrossborderReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TariffRateRow extends $ObjectTypeDefinition {
+export interface MarketplaceCrossborderReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TariffRateRow';
-  primaryKeyApiName: 'rateRowId';
+  apiName: 'MarketplaceCrossborderReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TariffRateRow.ObjectSet;
-    props: TariffRateRow.Props;
-    linksType: TariffRateRow.Links;
-    strictProps: TariffRateRow.StrictProps;
-    requiredProps: 'rateRowId';
-    apiName: 'TariffRateRow';
-    description: 'An operator-input tariff rate row; every rate must carry a source and an as-of date or it is refused.';
-    displayName: 'Tariff Rate Row';
+    objectSet: MarketplaceCrossborderReceipt.ObjectSet;
+    props: MarketplaceCrossborderReceipt.Props;
+    linksType: MarketplaceCrossborderReceipt.Links;
+    strictProps: MarketplaceCrossborderReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'MarketplaceCrossborderReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for MARKETPLACE-CROSSBORDER.';
+    displayName: 'MARKETPLACE-CROSSBORDER Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +163,24 @@ export interface TariffRateRow extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      supportingRateRows: $ObjectMetadata.Link<LandedCostEstimate, true>;
+      schemeEntry: $ObjectMetadata.Link<MarketplaceCrossborderSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'rateRowId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,45 +208,39 @@ export interface TariffRateRow extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HsCode'
+       *   display name: 'OntologyVerificationState'
        */
-      hsCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionCode'
+       *   display name: 'ReceiptId'
        */
-      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RateAsOf'
+       *   display name: 'RepositoryAnchorId'
        */
-      rateAsOf: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RatePercent'
+       *   display name: 'RootCid'
        */
-      ratePercent: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RateRowId'
+       *   display name: 'SchemeEntryId'
        */
-      rateRowId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RateSource'
+       *   display name: 'StorageBackend'
        */
-      rateSource: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TreatyCode'
-       */
-      treatyCode: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +253,30 @@ export interface TariffRateRow extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.TariffRateRow';
+    rid: 'ri.MarketplaceCrossborderReceipt';
     status: 'ACTIVE';
-    titleProperty: 'rateRowId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TariffRateRow = {
+export const MarketplaceCrossborderReceipt = {
   type: 'object',
-  apiName: 'TariffRateRow',
+  apiName: 'MarketplaceCrossborderReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'rateRowId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TariffRateRow',
+    rid: 'ri.MarketplaceCrossborderReceipt',
   },
-} satisfies TariffRateRow & { internalDoNotUseMetadata: { rid: string } } as TariffRateRow;
+} satisfies MarketplaceCrossborderReceipt & {
+  internalDoNotUseMetadata: { rid: string };
+} as MarketplaceCrossborderReceipt;
